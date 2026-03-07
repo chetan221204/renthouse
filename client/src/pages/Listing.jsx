@@ -15,15 +15,15 @@ import {
 } from "react-icons/fa";
 import Contact from "../components/Contact";
 
-/* https://sabe.io/blog/javascript-format-numbers-commas#:~:text=The%20best%20way%20to%20format,format%20the%20number%20with%20commas. */
-
 export default function Listing() {
   SwiperCore.use([Navigation]);
+
   const [listing, setListing] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [copied, setCopied] = useState(false);
   const [contact, setContact] = useState(false);
+
   const params = useParams();
   const { currentUser } = useSelector((state) => state.user);
 
@@ -31,13 +31,16 @@ export default function Listing() {
     const fetchListing = async () => {
       try {
         setLoading(true);
+
         const res = await fetch(`/api/listing/get/${params.listingId}`);
         const data = await res.json();
+
         if (data.success === false) {
           setError(true);
           setLoading(false);
           return;
         }
+
         setListing(data);
         setLoading(false);
         setError(false);
@@ -46,18 +49,29 @@ export default function Listing() {
         setLoading(false);
       }
     };
+
     fetchListing();
   }, [params.listingId]);
-  console.log(listing);
-  //Listings
+
   return (
-    <main>
-      {loading && <p className="text-center my-7 text-2xl">Loading...</p>}
-      {error && (
-        <p className="text-center my-7 text-2xl">Something went wrong!</p>
+    <main className="bg-gray-50 min-h-screen">
+
+      {loading && (
+        <p className="text-center text-2xl mt-10 text-gray-500">
+          Loading property...
+        </p>
       )}
+
+      {error && (
+        <p className="text-center text-2xl mt-10 text-red-500">
+          Something went wrong!
+        </p>
+      )}
+
       {listing && !loading && !error && (
         <div>
+
+          {/* IMAGE SLIDER */}
           <Swiper navigation>
             {listing.imageUrls.map((url) => (
               <SwiperSlide key={url}>
@@ -71,83 +85,110 @@ export default function Listing() {
               </SwiperSlide>
             ))}
           </Swiper>
-          <div className="fixed top-[13%] right-[3%] z-10 border rounded-full w-12 h-12 flex justify-center items-center bg-slate-100 cursor-pointer">
+
+          {/* SHARE BUTTON */}
+          <div className="fixed top-[15%] right-[4%] z-10 bg-white shadow-lg rounded-full w-12 h-12 flex items-center justify-center cursor-pointer hover:scale-110 transition">
             <FaShare
-              className="text-slate-500"
+              className="text-gray-600"
               onClick={() => {
                 navigator.clipboard.writeText(window.location.href);
                 setCopied(true);
-                setTimeout(() => {
-                  setCopied(false);
-                }, 2000);
+                setTimeout(() => setCopied(false), 2000);
               }}
             />
           </div>
+
           {copied && (
-            <p className="fixed top-[23%] right-[5%] z-10 rounded-md bg-slate-100 p-2">
+            <p className="fixed top-[25%] right-[5%] bg-black text-white px-3 py-1 rounded-md text-sm">
               Link copied!
             </p>
           )}
-          <div className="flex flex-col max-w-4xl mx-auto p-3 my-7 gap-4">
-            <p className="text-2xl font-semibold">
-              {listing.name} - ${" "}
+
+          {/* PROPERTY DETAILS */}
+          <div className="max-w-5xl mx-auto p-6 my-8 bg-white rounded-xl shadow">
+
+            {/* TITLE & PRICE */}
+            <h1 className="text-3xl font-bold text-slate-800">
+              {listing.name}
+            </h1>
+
+            <p className="text-2xl font-semibold text-indigo-600 mt-2">
+              $
               {listing.offer
                 ? listing.discountPrice.toLocaleString("en-US")
                 : listing.regularPrice.toLocaleString("en-US")}
               {listing.type === "rent" && " / month"}
             </p>
-            <p className="flex items-center mt-6 gap-2 text-slate-600  text-sm">
-              <FaMapMarkerAlt className="text-green-700" />
+
+            {/* LOCATION */}
+            <p className="flex items-center gap-2 text-gray-600 mt-3">
+              <FaMapMarkerAlt className="text-green-600" />
               {listing.address}
             </p>
-            <div className="flex gap-4">
-              <p className="bg-red-900 w-full max-w-[200px] text-white text-center p-1 rounded-md">
+
+            {/* TAGS */}
+            <div className="flex gap-3 mt-4 flex-wrap">
+
+              <span className="bg-indigo-600 text-white px-4 py-1 rounded-full text-sm">
                 {listing.type === "rent" ? "For Rent" : "For Sale"}
-              </p>
+              </span>
+
               {listing.offer && (
-                <p className="bg-green-900 w-full max-w-[200px] text-white text-center p-1 rounded-md">
-                  ${+listing.regularPrice - +listing.discountPrice} OFF
-                </p>
+                <span className="bg-green-600 text-white px-4 py-1 rounded-full text-sm">
+                  $
+                  {+listing.regularPrice - +listing.discountPrice} OFF
+                </span>
               )}
+
             </div>
-            <p className="text-slate-800">
-              <span className="font-semibold text-black">Description - </span>
+
+            {/* DESCRIPTION */}
+            <p className="mt-6 text-gray-700 leading-relaxed">
+              <span className="font-semibold text-black">Description: </span>
               {listing.description}
             </p>
-            <ul className="text-green-900 font-semibold text-sm flex flex-wrap items-center gap-4 sm:gap-6">
-              <li className="flex items-center gap-1 whitespace-nowrap ">
-                <FaBed className="text-lg" />
-                {listing.bedrooms > 1
-                  ? `${listing.bedrooms} beds `
-                  : `${listing.bedrooms} bed `}
+
+            {/* PROPERTY FEATURES */}
+            <ul className="flex flex-wrap gap-6 mt-6 text-slate-700 font-semibold">
+
+              <li className="flex items-center gap-2">
+                <FaBed />
+                {listing.bedrooms} {listing.bedrooms > 1 ? "Beds" : "Bed"}
               </li>
-              <li className="flex items-center gap-1 whitespace-nowrap ">
-                <FaBath className="text-lg" />
-                {listing.bathrooms > 1
-                  ? `${listing.bathrooms} baths `
-                  : `${listing.bathrooms} bath `}
+
+              <li className="flex items-center gap-2">
+                <FaBath />
+                {listing.bathrooms} {listing.bathrooms > 1 ? "Baths" : "Bath"}
               </li>
-              <li className="flex items-center gap-1 whitespace-nowrap ">
-                <FaParking className="text-lg" />
-                {listing.parking ? "Parking spot" : "No Parking"}
+
+              <li className="flex items-center gap-2">
+                <FaParking />
+                {listing.parking ? "Parking" : "No Parking"}
               </li>
-              <li className="flex items-center gap-1 whitespace-nowrap ">
-                <FaChair className="text-lg" />
+
+              <li className="flex items-center gap-2">
+                <FaChair />
                 {listing.furnished ? "Furnished" : "Unfurnished"}
               </li>
+
             </ul>
+
+            {/* CONTACT BUTTON */}
             {currentUser && listing.userRef !== currentUser._id && !contact && (
               <button
                 onClick={() => setContact(true)}
-                className="bg-slate-700 text-white rounded-lg uppercase hover:opacity-95 p-3"
+                className="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition"
               >
-                Contact landlord
+                Contact Landlord
               </button>
             )}
+
             {contact && <Contact listing={listing} />}
+
           </div>
         </div>
       )}
     </main>
   );
 }
+

@@ -10,6 +10,7 @@ export default function Home() {
   const [offerListings, setOfferListings] = useState([]);
   const [saleListings, setSaleListings] = useState([]);
   const [rentListings, setRentListings] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   SwiperCore.use([Navigation]);
 
@@ -41,6 +42,7 @@ export default function Home() {
         const res = await fetch("/api/listing/get?type=sale&limit=4");
         const data = await res.json();
         setSaleListings(data);
+        setLoading(false);
       } catch (error) {
         console.log(error);
       }
@@ -61,14 +63,11 @@ export default function Home() {
         }}
       >
 
-        {/* gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-indigo-900/80 via-black/70 to-indigo-900/80"></div>
 
-        {/* glowing blobs */}
         <div className="absolute w-[420px] h-[420px] bg-indigo-500 opacity-30 rounded-full blur-3xl animate-pulse top-10 left-10"></div>
         <div className="absolute w-[420px] h-[420px] bg-purple-500 opacity-30 rounded-full blur-3xl animate-pulse bottom-10 right-10"></div>
 
-        {/* hero content */}
         <div className="relative backdrop-blur-md bg-white/10 border border-white/20 rounded-2xl p-10 max-w-3xl text-center shadow-2xl hover:scale-[1.02] transition duration-500">
 
           <h1 className="font-extrabold text-4xl lg:text-6xl text-white leading-tight tracking-tight">
@@ -96,39 +95,49 @@ export default function Home() {
         </div>
       </div>
 
-      {/* SWIPER */}
-      <Swiper navigation>
-        {offerListings &&
-          offerListings.length > 0 &&
-          offerListings.map((listing) => (
-            <SwiperSlide key={listing._id}>
-              <div
-                style={{
-                  background: `url(${listing.imageUrls[0]}) center no-repeat`,
-                  backgroundSize: "cover",
-                }}
-                className="h-[500px]"
-              ></div>
-            </SwiperSlide>
-          ))}
-      </Swiper>
+      {/* FEATURED SLIDER */}
+      {offerListings.length > 0 && (
+        <div className="my-10">
+          <h2 className="text-3xl font-bold text-center text-slate-800 mb-6">
+            Featured Properties
+          </h2>
+
+          <Swiper navigation>
+            {offerListings.map((listing) => (
+              <SwiperSlide key={listing._id}>
+                <div
+                  style={{
+                    background: `url(${listing.imageUrls[0]}) center no-repeat`,
+                    backgroundSize: "cover",
+                  }}
+                  className="h-[500px]"
+                ></div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+      )}
 
       {/* LISTINGS */}
-      <div className="max-w-6xl mx-auto p-3 flex flex-col gap-8 my-10">
+      <div className="max-w-6xl mx-auto p-3 flex flex-col gap-10 my-12">
+
+        {loading && (
+          <p className="text-center text-gray-500">Loading listings...</p>
+        )}
 
         {/* OFFERS */}
-        {offerListings && offerListings.length > 0 && (
+        {offerListings.length > 0 && (
           <div>
-            <div className="my-3">
+            <div className="flex justify-between items-center mb-4">
               <h2 className="text-2xl font-bold text-slate-800">
-                Recent offers
+                Recent Offers
               </h2>
 
               <Link
                 className="text-sm text-indigo-600 hover:underline"
                 to={"/search?offer=true"}
               >
-                Show more offers
+                View all
               </Link>
             </div>
 
@@ -146,18 +155,18 @@ export default function Home() {
         )}
 
         {/* RENT */}
-        {rentListings && rentListings.length > 0 && (
+        {rentListings.length > 0 && (
           <div>
-            <div className="my-3">
+            <div className="flex justify-between items-center mb-4">
               <h2 className="text-2xl font-bold text-slate-800">
-                Recent places for rent
+                Places for Rent
               </h2>
 
               <Link
                 className="text-sm text-indigo-600 hover:underline"
                 to={"/search?type=rent"}
               >
-                Show more places for rent
+                View all
               </Link>
             </div>
 
@@ -175,18 +184,18 @@ export default function Home() {
         )}
 
         {/* SALE */}
-        {saleListings && saleListings.length > 0 && (
+        {saleListings.length > 0 && (
           <div>
-            <div className="my-3">
+            <div className="flex justify-between items-center mb-4">
               <h2 className="text-2xl font-bold text-slate-800">
-                Recent places for sale
+                Places for Sale
               </h2>
 
               <Link
                 className="text-sm text-indigo-600 hover:underline"
                 to={"/search?type=sale"}
               >
-                Show more places for sale
+                View all
               </Link>
             </div>
 
@@ -203,8 +212,11 @@ export default function Home() {
           </div>
         )}
 
+
       </div>
 
+  
     </div>
   );
 }
+

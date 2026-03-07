@@ -1,94 +1,133 @@
-// About Page
+import { FaHome, FaSearchLocation, FaUserFriends } from "react-icons/fa";
+
 export default function About() {
   return (
     <div className="bg-gray-50 min-h-screen">
 
       {/* HERO SECTION */}
-      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-20 text-center px-4">
-        <h1 className="text-4xl font-extrabold mb-4">
+      <div className="relative overflow-hidden bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white py-28 text-center">
+
+        {/* floating shapes */}
+        <div className="absolute w-72 h-72 bg-white opacity-10 rounded-full blur-3xl top-10 left-10 animate-pulse"></div>
+        <div className="absolute w-72 h-72 bg-white opacity-10 rounded-full blur-3xl bottom-10 right-10 animate-pulse"></div>
+
+        <h1 className="text-5xl font-extrabold mb-6 tracking-tight">
           About RentEase
         </h1>
+
         <p className="max-w-2xl mx-auto text-lg text-indigo-100">
-          Helping people find their perfect home with ease, comfort,
-          and confidence.
+          A modern platform designed to make renting, buying, and selling homes
+          easier, faster, and more reliable.
         </p>
+
       </div>
 
       {/* CONTENT */}
-      <div className="py-16 px-4 max-w-6xl mx-auto">
+      <div className="py-20 px-4 max-w-6xl mx-auto">
 
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-slate-800">
+        {/* WHO WE ARE */}
+        <div className="text-center mb-16">
+
+          <h2 className="text-4xl font-bold text-slate-800 mb-4">
             Who We Are
           </h2>
-          <p className="mt-4 text-slate-600 max-w-3xl mx-auto">
-            RentEase is a modern real estate platform designed to help
-            people buy, sell, and rent properties effortlessly. Our goal
-            is to simplify the property search experience and connect
-            users with their ideal homes quickly and securely.
+
+          <p className="text-slate-600 max-w-3xl mx-auto text-lg leading-relaxed">
+            RentEase is a modern real estate platform that connects people
+            with their perfect homes. Whether you're looking to rent,
+            buy, or sell a property, our platform makes the process simple,
+            transparent, and stress-free.
           </p>
+
         </div>
 
         {/* FEATURES */}
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-10">
 
-          <div className="bg-white p-6 rounded-xl shadow hover:shadow-xl transition">
-            <h3 className="text-xl font-semibold text-indigo-600 mb-2">
+          {/* CARD 1 */}
+          <div className="bg-white p-8 rounded-2xl shadow hover:shadow-2xl transition transform hover:-translate-y-2 text-center">
+
+            <FaHome className="text-indigo-600 text-4xl mx-auto mb-4" />
+
+            <h3 className="text-xl font-semibold mb-3">
               Trusted Listings
             </h3>
+
             <p className="text-slate-600">
-              Explore verified properties with accurate details and
-              high-quality images to make informed decisions.
+              Browse verified properties with accurate information and
+              high-quality images so you can make confident decisions.
             </p>
+
           </div>
 
-          <div className="bg-white p-6 rounded-xl shadow hover:shadow-xl transition">
-            <h3 className="text-xl font-semibold text-indigo-600 mb-2">
-              Easy Search
+          {/* CARD 2 */}
+          <div className="bg-white p-8 rounded-2xl shadow hover:shadow-2xl transition transform hover:-translate-y-2 text-center">
+
+            <FaSearchLocation className="text-indigo-600 text-4xl mx-auto mb-4" />
+
+            <h3 className="text-xl font-semibold mb-3">
+              Smart Search
             </h3>
+
             <p className="text-slate-600">
-              Find homes quickly using advanced search filters for
-              price, location, type, and amenities.
+              Use powerful search filters to find homes by price,
+              location, amenities, and property type instantly.
             </p>
+
           </div>
 
-          <div className="bg-white p-6 rounded-xl shadow hover:shadow-xl transition">
-            <h3 className="text-xl font-semibold text-indigo-600 mb-2">
+          {/* CARD 3 */}
+          <div className="bg-white p-8 rounded-2xl shadow hover:shadow-2xl transition transform hover:-translate-y-2 text-center">
+
+            <FaUserFriends className="text-indigo-600 text-4xl mx-auto mb-4" />
+
+            <h3 className="text-xl font-semibold mb-3">
               Direct Contact
             </h3>
+
             <p className="text-slate-600">
-              Connect directly with property owners or agents to ask
-              questions and schedule visits easily.
+              Communicate directly with property owners or agents
+              to ask questions and schedule visits easily.
             </p>
+
           </div>
 
         </div>
 
         {/* MISSION */}
-        <div className="mt-16 text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl font-bold text-slate-800 mb-4">
+        <div className="mt-24 text-center max-w-3xl mx-auto">
+
+          <h2 className="text-4xl font-bold text-slate-800 mb-6">
             Our Mission
           </h2>
-          <p className="text-slate-600 text-lg">
-            Our mission is to make the real estate experience simple,
-            transparent, and accessible for everyone. Whether you're
-            searching for your dream home or listing your property,
-            RentEase provides the tools and support you need.
+
+          <p className="text-slate-600 text-lg leading-relaxed">
+            Our mission is to simplify the real estate experience by
+            creating a platform that is transparent, efficient, and
+            accessible to everyone. RentEase helps users find homes,
+            connect with property owners, and make better decisions.
           </p>
+
         </div>
 
         {/* CREATOR */}
-        <div className="mt-20 text-center border-t pt-8">
-          <p className="text-slate-500">
-            Built with ❤️ by{" "}
-            <span className="font-semibold text-indigo-600">
+        <div className="mt-24 text-center">
+
+          <div className="inline-block bg-white shadow-lg px-8 py-6 rounded-2xl hover:shadow-2xl transition">
+
+            <p className="text-slate-600 text-lg">
+              Built with ❤️ by
+            </p>
+
+            <p className="text-2xl font-bold text-indigo-600 mt-2">
               Chetan Chauhan
-            </span>
-          </p>
+            </p>
+
+          </div>
+
         </div>
 
       </div>
-
     </div>
   );
 }
