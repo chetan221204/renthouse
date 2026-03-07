@@ -10,8 +10,9 @@ export default function Home() {
   const [offerListings, setOfferListings] = useState([]);
   const [saleListings, setSaleListings] = useState([]);
   const [rentListings, setRentListings] = useState([]);
+
   SwiperCore.use([Navigation]);
-  console.log(offerListings);
+
   useEffect(() => {
     const fetchOfferListings = async () => {
       try {
@@ -23,6 +24,7 @@ export default function Home() {
         console.log(error);
       }
     };
+
     const fetchRentListings = async () => {
       try {
         const res = await fetch("/api/listing/get?type=rent&limit=4");
@@ -43,31 +45,58 @@ export default function Home() {
         console.log(error);
       }
     };
+
     fetchOfferListings();
   }, []);
+
   return (
     <div>
-      {/* top */}
-      <div className="flex flex-col gap-6 p-28 px-3 max-w-6xl mx-auto">
-        <h1 className="text-slate-700 font-bold text-3xl lg:text-6xl">
-          Find your next <span className="text-slate-500">Perfect</span>
-          <br />
-          place with ease
-        </h1>
-        <div className="text-gray-400 text-xs sm:text-sm">
-          Real Estate is the best place to find your next perfect place to live.
-          <br />
-          We have a wide range of properties for you to choose from.
+
+      {/* HERO SECTION */}
+      <div
+        className="relative h-[560px] flex items-center justify-center bg-cover bg-center overflow-hidden"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1560518883-ce09059eeffa')",
+        }}
+      >
+
+        {/* gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-indigo-900/80 via-black/70 to-indigo-900/80"></div>
+
+        {/* glowing blobs */}
+        <div className="absolute w-[420px] h-[420px] bg-indigo-500 opacity-30 rounded-full blur-3xl animate-pulse top-10 left-10"></div>
+        <div className="absolute w-[420px] h-[420px] bg-purple-500 opacity-30 rounded-full blur-3xl animate-pulse bottom-10 right-10"></div>
+
+        {/* hero content */}
+        <div className="relative backdrop-blur-md bg-white/10 border border-white/20 rounded-2xl p-10 max-w-3xl text-center shadow-2xl hover:scale-[1.02] transition duration-500">
+
+          <h1 className="font-extrabold text-4xl lg:text-6xl text-white leading-tight tracking-tight">
+            Find your next
+            <span className="bg-gradient-to-r from-yellow-300 via-pink-400 to-indigo-400 bg-clip-text text-transparent">
+              {" "}Perfect
+            </span>
+            <br />
+            place with ease
+          </h1>
+
+          <p className="text-gray-200 mt-4 text-sm sm:text-lg">
+            RentEase helps you discover modern homes effortlessly.
+            <br />
+            Explore thousands of beautiful properties for rent or sale.
+          </p>
+
+          <Link
+            to={"/search"}
+            className="inline-block mt-6 bg-gradient-to-r from-indigo-500 to-purple-600 px-8 py-3 rounded-full text-white font-semibold shadow-lg hover:scale-110 hover:shadow-2xl transition duration-300"
+          >
+            Explore Properties
+          </Link>
+
         </div>
-        <Link
-          to={"/search"}
-          className="text-xs sm:text-sm text-blue-800 font-bold hover:underline"
-        >
-          Let&apos;s get started...
-        </Link>
       </div>
 
-      {/* swiper */}
+      {/* SWIPER */}
       <Swiper navigation>
         {offerListings &&
           offerListings.length > 0 &&
@@ -84,70 +113,98 @@ export default function Home() {
           ))}
       </Swiper>
 
-      {/* listing results for offer, sale and rent */}
-
+      {/* LISTINGS */}
       <div className="max-w-6xl mx-auto p-3 flex flex-col gap-8 my-10">
+
+        {/* OFFERS */}
         {offerListings && offerListings.length > 0 && (
-          <div className="">
+          <div>
             <div className="my-3">
-              <h2 className="text-2xl font-semibold text-slate-600">
+              <h2 className="text-2xl font-bold text-slate-800">
                 Recent offers
               </h2>
+
               <Link
-                className="text-sm text-blue-800 hover:underline"
+                className="text-sm text-indigo-600 hover:underline"
                 to={"/search?offer=true"}
               >
                 Show more offers
               </Link>
             </div>
+
             <div className="flex flex-wrap gap-4">
               {offerListings.map((listing) => (
-                <ListingItem listing={listing} key={listing._id} />
+                <div
+                  key={listing._id}
+                  className="hover:scale-105 hover:shadow-xl transition duration-300"
+                >
+                  <ListingItem listing={listing} />
+                </div>
               ))}
             </div>
           </div>
         )}
+
+        {/* RENT */}
         {rentListings && rentListings.length > 0 && (
-          <div className="">
+          <div>
             <div className="my-3">
-              <h2 className="text-2xl font-semibold text-slate-600">
+              <h2 className="text-2xl font-bold text-slate-800">
                 Recent places for rent
               </h2>
+
               <Link
-                className="text-sm text-blue-800 hover:underline"
+                className="text-sm text-indigo-600 hover:underline"
                 to={"/search?type=rent"}
               >
                 Show more places for rent
               </Link>
             </div>
+
             <div className="flex flex-wrap gap-4">
               {rentListings.map((listing) => (
-                <ListingItem listing={listing} key={listing._id} />
+                <div
+                  key={listing._id}
+                  className="hover:scale-105 hover:shadow-xl transition duration-300"
+                >
+                  <ListingItem listing={listing} />
+                </div>
               ))}
             </div>
           </div>
         )}
+
+        {/* SALE */}
         {saleListings && saleListings.length > 0 && (
-          <div className="">
+          <div>
             <div className="my-3">
-              <h2 className="text-2xl font-semibold text-slate-600">
+              <h2 className="text-2xl font-bold text-slate-800">
                 Recent places for sale
               </h2>
+
               <Link
-                className="text-sm text-blue-800 hover:underline"
+                className="text-sm text-indigo-600 hover:underline"
                 to={"/search?type=sale"}
               >
                 Show more places for sale
               </Link>
             </div>
+
             <div className="flex flex-wrap gap-4">
               {saleListings.map((listing) => (
-                <ListingItem listing={listing} key={listing._id} />
+                <div
+                  key={listing._id}
+                  className="hover:scale-105 hover:shadow-xl transition duration-300"
+                >
+                  <ListingItem listing={listing} />
+                </div>
               ))}
             </div>
           </div>
         )}
+
       </div>
+
     </div>
   );
 }

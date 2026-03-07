@@ -3,12 +3,18 @@ import { app } from "../firebase";
 import { useDispatch } from "react-redux";
 import { signInSuccess } from "../redux/user/userSlice";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { FcGoogle } from "react-icons/fc";
 
 export default function OAuth() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+
   const handleGoogleClick = async () => {
     try {
+      setLoading(true);
+
       const provider = new GoogleAuthProvider();
       const auth = getAuth(app);
 
@@ -25,20 +31,27 @@ export default function OAuth() {
           photo: result.user.photoURL,
         }),
       });
+
       const data = await res.json();
       dispatch(signInSuccess(data));
       navigate("/");
     } catch (error) {
-      console.log("could not sign in with google", error);
+      console.log("Google sign-in failed", error);
+      alert("Google sign-in failed");
+    } finally {
+      setLoading(false);
     }
   };
+
   return (
     <button
       onClick={handleGoogleClick}
       type="button"
-      className="bg-red-700 text-white p-3 rounded-lg uppercase hover:opacity-95"
+      disabled={loading}
+      className="flex items-center justify-center gap-3 bg-white border border-gray-300 text-gray-700 p-3 rounded-lg w-full shadow hover:shadow-md hover:bg-gray-50 transition"
     >
-      Continue with google
+      <FcGoogle size={22} />
+      {loading ? "Signing in..." : "Continue with Google"}
     </button>
   );
 }
